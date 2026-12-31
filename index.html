@@ -1,59 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas Surprise ✨</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071323">
+<title>Christmas & New Year 2027</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071326;color:#fff;font-family:Georgia,serif;overflow:hidden}
-#scene{height:100svh;min-height:520px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#23415b 0,#0b1b31 48%,#030914 100%)}
-#scene:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(3,9,20,.9)),radial-gradient(circle at 20% 30%,#ffffff13 0 1px,transparent 2px);background-size:auto,55px 55px}
-.snow{position:absolute;inset:-20%;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff9 1px,transparent 1.5px);background-size:47px 53px,83px 91px;animation:snow 12s linear infinite;opacity:.65}
-@keyframes snow{to{transform:translateY(120px)}}
-.tree{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-size:clamp(180px,36vw,390px);filter:drop-shadow(0 0 28px #ffd36c);animation:glow 2s infinite alternate}
-@keyframes glow{to{filter:drop-shadow(0 0 48px #ffd36c)}}
-.ground{position:absolute;bottom:0;height:18%;width:100%;background:linear-gradient(#dcecff22,#dcecff10);border-radius:50% 50% 0 0}
-.hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:16px Arial;letter-spacing:2px;color:#fff;text-shadow:0 2px 10px #000;white-space:nowrap;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.45}}
-.people{position:absolute;inset:0;display:none;align-items:end;justify-content:center;padding-bottom:8%;overflow:hidden}
-.person{position:absolute;bottom:5%;height:min(70vh,570px);width:auto;object-fit:contain;filter:drop-shadow(0 12px 14px #0008)}
-#boy{left:-35%;height:min(68vh,560px);animation:none}
-#girl{right:-35%;height:min(68vh,560px);animation:none;transform:scaleX(-1)}
-.walkboy{animation:boyEnter 4.2s cubic-bezier(.2,.7,.2,1) forwards,bodyBob .48s 0s 8}
-.walkgirl{animation:girlEnter 4.2s cubic-bezier(.2,.7,.2,1) forwards,bodyBob .48s 0s 8}
-@keyframes boyEnter{to{left:calc(50% - 310px)}}@keyframes girlEnter{to{right:calc(50% - 310px)}}
-@keyframes bodyBob{50%{margin-bottom:8px}}
-.couple{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
-.couple img{width:min(100vw,900px);height:min(82vh,720px);object-fit:contain;filter:drop-shadow(0 15px 24px #0008);border-radius:12px}
-.final{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,#26334c,#050b18 70%)}
-.final h1{font-size:clamp(36px,7vw,78px);line-height:1.2;color:#ffdc91;text-shadow:0 0 18px #e5a83a,0 0 50px #bd7429;margin:0 18px}
-.final p{font:22px Arial;color:#fff;margin-top:24px}
-#next{position:absolute;inset:0;border:0;background:transparent;color:transparent;cursor:pointer}
-@media(max-width:600px){.person{height:54vh!important}#boy{left:-60%}#girl{right:-60%}@keyframes boyEnter{to{left:calc(50% - 145px)}}@keyframes girlEnter{to{right:calc(50% - 145px)}}}
-</style></head>
-<body><main id="scene"><div class="snow"></div><div class="ground"></div>
-<div class="tree" id="tree">🎄</div><div class="hint" id="hint">CLICK ANYWHERE TO BEGIN</div>
-<div class="people" id="people"><img class="person" id="boy" src="assets/boy-1.png"><img class="person" id="girl" src="assets/girl.png"></div>
-<div class="couple" id="couple"><img id="coupleFrame" src="assets/couple-1.jpg"></div>
-<div class="final" id="final"><div><h1>Merry Christmas<br>&amp; Happy New Year 2027</h1><p>May every moment with you feel magical ✨</p><div style="font-size:54px;color:#ffd477">♡</div></div></div>
-<button id="next" aria-label="Continue"></button></main>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#071323;color:#f7d995;font-family:Georgia,"Times New Roman",serif}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#animationScreen{background:radial-gradient(ellipse at center,#1b2b40 0%,#071323 68%,#030811 100%);transition:opacity 1s ease}
+#animationScreen img{display:block;width:100%;height:100%;object-fit:contain}
+#messageScreen{opacity:0;visibility:hidden;flex-direction:column;text-align:center;gap:clamp(18px,4vh,38px);padding:24px;background:radial-gradient(ellipse at center,#26364b 0%,#101d30 48%,#030811 100%);transition:opacity 1.2s ease,visibility 1.2s}
+#messageScreen.show{opacity:1;visibility:visible}
+#animationScreen.hide{opacity:0;visibility:hidden}
+.greeting{margin:0;font-weight:normal;font-size:clamp(32px,7vw,76px);line-height:1.12;letter-spacing:.025em;color:#f8dda1;text-shadow:0 0 12px #dba84c88,0 0 34px #c58a3c66}
+.year{font-size:clamp(64px,14vw,150px);letter-spacing:.12em;color:#fff0c8;text-shadow:0 0 18px #f5c86c,0 0 48px #d08a35}
+.sparkle{font-family:Arial,sans-serif;font-size:clamp(20px,4vw,36px);letter-spacing:.7em;color:#f6d38a}
+@media(prefers-reduced-motion:reduce){#animationScreen,#messageScreen{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="animationScreen" aria-label="Christmas couple animation">
+  <img src="./couple-animation.gif" alt="A couple walking toward each other in a snowy Christmas scene">
+</section>
+<section class="screen" id="messageScreen" aria-live="polite">
+  <h1 class="greeting">Happy New Year</h1>
+  <h1 class="greeting">Happy Christmas</h1>
+  <div class="year">2027</div>
+  <div class="sparkle">✧ ✦ ✧</div>
+</section>
+</main>
 <script>
-let stage=0,walkTimer=null,frameTimer=null;const $=id=>document.getElementById(id);
-function showStage(){
- $('tree').style.display=stage===0?'block':'none';
- $('people').style.display=stage===1?'flex':'none';
- $('couple').style.display=stage===2?'flex':'none';
- $('final').style.display=stage===3?'flex':'none';
- $('hint').style.display=stage===3?'none':'block';
- $('hint').textContent=stage===0?'CLICK ANYWHERE TO BEGIN':stage===1?'THEY FOUND EACH OTHER…':'A LITTLE CLOSER…';
- if(stage===1){
-  $('boy').className='person walkboy';$('girl').className='person walkgirl';
-  let n=1;clearInterval(walkTimer);walkTimer=setInterval(()=>{n=n%9+1;$('boy').src=`assets/boy-${n}.png`},150);
- }else clearInterval(walkTimer);
- if(stage===2){
-  let n=1;clearInterval(frameTimer);$('coupleFrame').src='assets/couple-1.jpg';
-  frameTimer=setInterval(()=>{n=n%9+1;$('coupleFrame').src=`assets/couple-${n}.jpg`},900);
- }else clearInterval(frameTimer);
-}
-$('next').addEventListener('click',()=>{stage=Math.min(3,stage+1);showStage()});
-showStage();
-</script></body></html>
+// The supplied GIF is preserved unchanged. It runs for three complete loops,
+// then the greeting screen fades in.
+window.setTimeout(() => {
+  document.getElementById('animationScreen').classList.add('hide');
+  document.getElementById('messageScreen').classList.add('show');
+}, 3510);
+</script>
+</body>
+</html>
